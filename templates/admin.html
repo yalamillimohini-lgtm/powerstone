@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EcoBite Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 EcoBite Admin</h1>
+    <p>Smart Canteen Management Dashboard</p>
+</header>
+
+<main class="admin-container">
+
+    <!-- INVENTORY AND SALES OVERVIEW -->
+    <section class="admin-section">
+        <h2>📊 Inventory & Sales Overview</h2>
+
+        <div class="summary-container">
+
+            <div class="summary-card">
+                <h3>Total Stock</h3>
+                <p id="totalStock">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Items Sold</h3>
+                <p id="itemsSold">300</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Available Stock</h3>
+                <p id="availableStock">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Sales</h3>
+                <p id="totalSales">₹0</p>
+        </div>
+    </section>
+
+
+    <!-- MANAGE FOOD ITEMS -->
+    <section class="admin-section">
+        <h2>🍽️ Manage Food Items</h2>
+
+        <div class="food add-food-form">
+
+            <h3>Add New Food</h3>
+
+            <input
+                id="name"
+                type="text"
+                placeholder="Food Name"
+            >
+
+            <input
+                id="price"
+                type="number"
+                placeholder="Price"
+            >
+
+            <input
+                id="stock"
+                type="number"
+                placeholder="Stock"
+            >
+
+            <select id="category">
+                <option value="Veg">🥗 Veg</option>
+                <option value="Non-Veg">🍗 Non-Veg</option>
+            </select>
+
+            <button onclick="addFood()">
+                Add Food
+            </button>
+
+            <button onclick="addNonVegFoods()">
+                Add 3 Non-Veg Items
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- FOOD INVENTORY -->
+    <section class="admin-section">
+        <h2>📦 Food Inventory</h2>
+
+        <div id="foodList">
+            <p>Loading food inventory...</p>
+        </div>
+    </section>
+
+
+    <!-- FOOD DEMAND PREDICTION -->
+    <section class="admin-section">
+        <h2>🌱 AI Food Demand Prediction</h2>
+
+        <button onclick="loadDemandPrediction()">
+            Check Food Demand
+        </button>
+
+        <div id="demandResults"></div>
+    </section>
+
+</main>
+
+<script src="/static/admin.js"></script>
+
+</body>
+</html>

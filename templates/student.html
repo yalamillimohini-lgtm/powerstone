@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EcoBite - Smart Canteen</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>🌱 EcoBite</h1>
+    <p>Smart & Sustainable Canteen</p>
+</header>
+
+<h2>Our Food Menu</h2>
+
+<div class="menu" id="menu">
+    Loading food items...
+</div>
+<h2>🛒 Your Cart</h2>
+<div id="cart"></div>
+
+<!-- Payment Section -->
+<div id="paymentSection" style="display:none; text-align:center;">
+
+    <h2>EcoBite Payment</h2>
+
+    <h3>Total Amount: ₹<span id="paymentAmount">0</span></h3>
+
+    <div id="qrContainer">
+        <p>Scan this Demo QR Code</p>
+
+        <img src="/static/images/demo-qr.png"
+             alt="Demo QR Code"
+             width="200">
+    </div>
+
+    <button onclick="confirmDemoPayment()">
+        Confirm Demo Payment
+    </button>
+
+</div>
+<button onclick="showPayment()">
+    Proceed to Payment
+</button>
+<div id="receipt"></div>
+<script src="/static/script.js"></script>
+</body>
+</html>

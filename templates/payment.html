@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoBite - Payment Portal</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f7f1;
+        }
+
+        header {
+            background: #168447;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .payment-card {
+            background: white;
+            width: 85%;
+            max-width: 420px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        .amount {
+            color: #168447;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .qr {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            display: block;
+        }
+
+        button {
+            background: #168447;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 EcoBite</h1>
+    <p>Smart & Sustainable Canteen</p>
+</header>
+
+<div class="payment-card">
+
+    <h2>Payment Portal</h2>
+
+    <p>Total Amount</p>
+
+    <div class="amount">
+        ₹<span id="amount">0</span>
+    </div>
+
+    <h3>Scan QR Code</h3>
+
+    <p>Scan the QR to open the demo payment page.</p>
+
+   <div id="qrBox">
+    <img src="data:image/png;base64,{{ qr_base64 }}"
+         width="220"
+         height="220"
+         alt="EcoBite Demo QR Code">
+   </div>
+
+    <p id="paymentStatus"></p>
+
+    <button onclick="confirmPayment()">
+        Confirm Demo Payment
+    </button>
+
+</div>
+
+<script>
+   const amount = new URLSearchParams(window.location.search).get("amount") || "0";
+  const items = JSON.parse(
+    new URLSearchParams(window.location.search).get("items") || "[]"
+);
+
+console.log("Received Items:", items);
+    document.getElementById("amount").innerText = amount;
+    function confirmPayment() {
+    const receiptId = "ECO-" + Date.now();
+    const amount = document.getElementById("amount").innerText;
+
+    let foodDetails = "";
+   console.log("items inside receipt:",items);
+    items.forEach(item => {
+        console.log("selected food details:",item)
+        foodDetails += `
+            <tr>
+                <td>${item.name}</td>
+                <td>${item.quantity}</td>
+                <td>₹${item.price}</td>
+                <td>₹${item.price * item.quantity}</td>
+            </tr>
+        `;
+    });
+
+    document.getElementById("paymentStatus").innerHTML = `
+        <div style="border:2px dashed green;padding:20px;margin-top:20px;background:#f0fff0;border-radius:12px;">
+            <h2>🌱 EcoBite Receipt</h2>
+            <h3>Demo Payment Confirmed</h3>
+            <p><b>Receipt ID:</b> ${receiptId}</p>
+
+            <table border="1" cellpadding="8" width="100%">
+                <tr>
+                    <th>Food</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+                ${foodDetails}
+            </table>
+
+            <h3>Total Amount: ₹${amount}</h3>
+            <button onclick="window.print()">Print Receipt</button>
+        </div>
+    `;
+
+    document.getElementById("paymentStatus").style.color = "green";
+}
+</script>
+
+</body>
+</html>
